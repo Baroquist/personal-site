@@ -16,6 +16,7 @@
         </nav>
         <h1><u><i>Baroquist</i></u></h1>
         <p>In the next 4 months, I want to go from basic HTML/CSS to building full-stack applications.</p>
+        <input id="name-input" type="text" placeholder="Your name">
         <button id="hello-button">Say hello</button>
         <p id="greeting"></p>
         <main>
@@ -46,9 +47,15 @@
         <script>
             const button = document.querySelector('#hello-button');
             const greeting = document.querySelector('#greeting');
+            const nameInput = document.querySelector('#name-input');
 
             button.addEventListener('click', function () {
-                greeting.textContent = 'Hello from the other side!';
+                const name = nameInput.value;
+                if (name === '') {
+                    greeting.textContent = 'Please type your name first.';
+                } else {
+                    greeting.textContent = 'Hello, ' + name + '!';
+                }
             });
         </script>
     </body>
