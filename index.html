@@ -3,17 +3,24 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Karsten - Building Apps</title>
+        <title>Baroquist - Building Apps</title>
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
-        <header>
-        <h1><u><i>Karsten</i></u></h1>
+        <nav class="nav">
+            <span>Baroquist</span>
+            <div class="nav-links">
+                <a href="https://github.com/Baroquist">Github</a>
+                <a href="#roadmap">Roadmap</a>
+            </div>
+        </nav>
+        <h1><u><i>Baroquist</i></u></h1>
         <p>In the next 4 months, I want to go from basic HTML/CSS to building full-stack applications.</p>
-        </header>
+        <button id="hello-button">Say hello</button>
+        <p id="greeting"></p>
         <main>
         <p><a href="https://github.com/Baroquist">My GitHub</a></p>
-        <section>
+        <section id="roadmap">
         <h2>My roadmap</h2>
         <ol>
             <li>Learn HTML, CSS and JavaScript</li>
@@ -21,9 +28,28 @@
             <li>Build full-stack applications</li>
         </ol>
         </section>
+        <section>
+            <h2>Skills I'm building</h2>
+            <ul class="skills">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Git</li>
+                <li>Github</li>
+                <li>Flexbox</li>
+            </ul>
+        </section>
         </main>
         <footer>
-            <p>Built by Karsten, 2026</p>
+            <p>Built by Baroquist, 2026</p>
         </footer>
+        <script>
+            const button = document.querySelector('#hello-button');
+            const greeting = document.querySelector('#greeting');
+
+            button.addEventListener('click', function () {
+                greeting.textContent = 'Hello from the other side!';
+            });
+        </script>
     </body>
 </html>

@@ -45,3 +45,29 @@ footer {
     font-size: 14px;
     color: #555555;
 }
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+}
+
+.nav-links {
+    display: flex;
+    gap: 16px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+}
+
+.skills li {
+    background-color: #eeeeee;
+    padding: 6px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 999px;
+    margin: 0;
+}
