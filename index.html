@@ -40,6 +40,13 @@
                 <li>Flexbox</li>
             </ul>
         </section>
+        <section>
+            <h2>Counter</h2>
+            <p id="count-display">0</p>
+            <button id="minus-button">-</button>
+            <button id="plus-button">+</button>
+            <button id="reset-button">Reset</button>
+        </section>
         </main>
         <footer>
             <p>Built by Baroquist, 2026</p>
@@ -61,6 +68,25 @@
                 } else {
                     greeting.textContent = 'Hello, ' + name + '!';
                 }
+            });
+            let count = 0;
+            const countDisplay = document.querySelector('#count-display');
+            const plusButton = document.querySelector('#plus-button');
+            const minusButton = document.querySelector('#minus-button');
+            const resetButton = document.querySelector('#reset-button');
+
+            plusButton.addEventListener('click', function () {
+                count = count + 1;
+                countDisplay.textContent = count;
+            });
+            minusButton.addEventListener('click', function () {
+                count = count - 1;
+                countDisplay.textContent = count;
+            });
+
+            resetButton.addEventListener('click', function () {
+                count = 0;
+                countDisplay.textContent = count;
             });
         </script>
     </body>

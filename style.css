@@ -86,3 +86,21 @@ footer {
     border: 1px solid #cccccc;
     border-radius: 999px;
 }
+
+#count-display {
+    font-size: 48px;
+    font-weight: bold;
+    color: navy;
+    margin: 8px 0 16px;
+}
+
+#minus-button,
+#plus-button,
+#reset-button {
+    background-color: navy;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+}
