@@ -47,6 +47,12 @@
             <button id="plus-button">+</button>
             <button id="reset-button">Reset</button>
         </section>
+         <section>
+            <h2>To-do list</h2>
+            <input id="task-input" type="text" placeholder="Add a task">
+            <button id="add-button">Add</button>
+            <ol id="task-list"></ol>
+         </section>
         </main>
         <footer>
             <p>Built by Baroquist, 2026</p>
@@ -83,10 +89,45 @@
                 count = count - 1;
                 countDisplay.textContent = count;
             });
-
             resetButton.addEventListener('click', function () {
                 count = 0;
                 countDisplay.textContent = count;
+            });
+
+            const tasks = [];
+            const taskInput = document.querySelector('#task-input');
+            const addButton = document.querySelector('#add-button');
+            const taskList = document.querySelector('#task-list');
+
+            addButton.addEventListener('click', function () {
+                const taskText = taskInput.value;
+                if (taskText === '') {
+                    return;
+                }
+                tasks.push(taskText);
+                const item = document.createElement('li');
+                item.textContent = taskText;
+                item.addEventListener('click', function () {
+                    item.classList.toggle('done');
+                });
+                const deleteButton = document.createElement('button');
+                deleteButton.textContent = 'x';
+                item.appendChild(deleteButton);
+                deleteButton.addEventListener('click', function (event) {
+                    event.stopPropagation();
+                    item.remove();
+                    const index = tasks.indexOf(taskText);
+                    if (index > -1) {
+                        tasks.splice(index, 1);
+                    }
+                });
+                taskList.appendChild(item);
+                taskInput.value = '';
+            });
+            taskInput.addEventListener('keydown', function (event) {
+                if (event.key === 'Enter') {
+                    addButton.click();
+                }
             });
         </script>
     </body>
