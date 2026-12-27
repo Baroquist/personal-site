@@ -98,17 +98,24 @@
             const taskInput = document.querySelector('#task-input');
             const addButton = document.querySelector('#add-button');
             const taskList = document.querySelector('#task-list');
+            function saveTasks() {
+                localStorage.setItem('tasks', JSON.stringify(tasks));
+            }
 
             addButton.addEventListener('click', function () {
                 const taskText = taskInput.value;
                 if (taskText === '') {
                     return;
                 }
-                tasks.push(taskText);
+                const task = { text: taskText, done: false };
+                tasks.push(task);
+                saveTasks();
                 const item = document.createElement('li');
                 item.textContent = taskText;
                 item.addEventListener('click', function () {
                     item.classList.toggle('done');
+                    task.done = item.classList.contains('done');
+                    saveTasks ();
                 });
                 const deleteButton = document.createElement('button');
                 deleteButton.textContent = 'x';
@@ -116,10 +123,11 @@
                 deleteButton.addEventListener('click', function (event) {
                     event.stopPropagation();
                     item.remove();
-                    const index = tasks.indexOf(taskText);
+                    const index = tasks.indexOf(task);
                     if (index > -1) {
                         tasks.splice(index, 1);
                     }
+                    saveTasks();
                 });
                 taskList.appendChild(item);
                 taskInput.value = '';
@@ -127,6 +135,14 @@
             taskInput.addEventListener('keydown', function (event) {
                 if (event.key === 'Enter') {
                     addButton.click();
+                }
+            });
+            const savedTasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            savedTasks.forEach(function (task) {
+                taskInput.value = task.text || task;
+                addButton.click();
+                if (task.done) {
+                    taskList.lastElementChild.click();
                 }
             });
         </script>
