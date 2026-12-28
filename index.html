@@ -10,17 +10,20 @@
         <nav class="nav">
             <span>Baroquist</span>
             <div class="nav-links">
-                <a href="https://github.com/Baroquist">Github</a>
+                <a href="https://github.com/Baroquist">GitHub</a>
                 <a href="#roadmap">Roadmap</a>
             </div>
         </nav>
-        <h1><u><i>Baroquist</i></u></h1>
-        <p>In the next 4 months, I want to go from basic HTML/CSS to building full-stack applications.</p>
-        <input id="name-input" type="text" placeholder="Your name">
+        <header class="hero">
+            <h1>Baroquist</h1>
+            <p>Learning web development from scratch - shipping a small app every day on the way to building full-stack applications.</p>
+            <p><a class="cta" href=https://github.com/Baroquist">See my work on GitHub</a></p>
+        </header>
+        <label for="name-input">Wie heiẞt du</label>
+        <input id="name-input" type="text" placeholder="Wie heiẞt du">
         <button id="hello-button">Say hello</button>
         <p id="greeting"></p>
         <main>
-        <p><a href="https://github.com/Baroquist">My GitHub</a></p>
         <section id="roadmap">
         <h2>My roadmap</h2>
         <ol>
@@ -36,7 +39,7 @@
                 <li>CSS</li>
                 <li>JavaScript</li>
                 <li>Git</li>
-                <li>Github</li>
+                <li>GitHub</li>
                 <li>Flexbox</li>
             </ul>
         </section>
@@ -49,6 +52,7 @@
         </section>
          <section>
             <h2>To-do list</h2>
+             <label for="task-input">New task</label>
             <input id="task-input" type="text" placeholder="Add a task">
             <button id="add-button">Add</button>
             <ol id="task-list"></ol>
@@ -72,7 +76,7 @@
                 if (name === '') {
                     greeting.textContent = 'Please type your name first.';
                 } else {
-                    greeting.textContent = 'Hello, ' + name + '!';
+                    greeting.textContent = 'Hallo, ' + name + '!';
                 }
             });
             let count = 0;
@@ -119,6 +123,7 @@
                 });
                 const deleteButton = document.createElement('button');
                 deleteButton.textContent = 'x';
+                deleteButton.setAttribute('aria-label', 'Delete ' + taskText);
                 item.appendChild(deleteButton);
                 deleteButton.addEventListener('click', function (event) {
                     event.stopPropagation();

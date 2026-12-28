@@ -138,3 +138,24 @@ footer {
     padding: 2px 8px;
     cursor: pointer;
 }
+
+.hero {
+    text-align: center;
+    padding: 48px 0 24px;
+}
+
+.cta {
+    display: inline-block;
+    background-color: navy;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 999px;
+    text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid orange;
+    outline-offset: 2px;
+}
