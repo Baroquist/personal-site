@@ -45,6 +45,12 @@
             </ul>
         </section>
         <section>
+            <h2>My projects</h2>
+            <ul id="repo-list">
+                <li>Loading projects...</li>
+            </ul>
+        </section>
+        <section>
             <h2>Counter</h2>
             <p id="count-display">0</p>
             <button id="minus-button">-</button>
@@ -161,6 +167,19 @@
                 })
                 .catch(function () {
                     document.querySelector('#github-stats').textContent = 'Failed to load GitHub data.';
+                });
+            fetch('https://api.github.com/users/Baroquist/repos')
+                .then(function (response) {
+                    return response.json();
+                })
+                .then(function (repos) {
+                    const items = repos.map(function (repo) {
+                        return '<li><a href="' + repo.html_url + '">' + repo.name + '</a></li>';
+                    });
+                    document.querySelector('#repo-list').innerHTML = items.join('');
+                })
+                .catch(function () {
+                    document.querySelector('#repo-list').innerHTML = '<li>Projects unavailable right now.</li>';
                 });
         </script>
     </body>
