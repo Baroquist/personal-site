@@ -17,7 +17,8 @@
         <header class="hero">
             <h1>Baroquist</h1>
             <p>Learning web development from scratch - shipping a small app every day on the way to building full-stack applications.</p>
-            <p><a class="cta" href=https://github.com/Baroquist>See my work on GitHub</a></p>
+            <p><a class="cta" href="https://github.com/Baroquist">See my work on GitHub</a></p>
+            <p id="github-stats">Loading GitHub data...</p>
         </header>
         <label for="name-input">Wie heiẞt du</label>
         <input id="name-input" type="text" placeholder="Wie heiẞt du">
@@ -150,6 +151,17 @@
                     taskList.lastElementChild.click();
                 }
             });
+            fetch('https://api.github.com/users/Baroquist')
+                .then(function (response) {
+                    return response.json();
+                })
+                .then(function (profile) {
+                    document.querySelector('#github-stats').textContent =
+                        profile.public_repos + ' public repos - ' + profile.followers + ' followers';
+                })
+                .catch(function () {
+                    document.querySelector('#github-stats').textContent = 'Failed to load GitHub data.';
+                });
         </script>
     </body>
 </html>
