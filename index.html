@@ -63,6 +63,7 @@
             <input id="task-input" type="text" placeholder="Add a task">
             <button id="add-button">Add</button>
             <ol id="task-list"></ol>
+            <p id="tasks-left"></p>
          </section>
         </main>
         <footer>
@@ -111,6 +112,13 @@
             const taskList = document.querySelector('#task-list');
             function saveTasks() {
                 localStorage.setItem('tasks', JSON.stringify(tasks));
+                updateTasksLeft();
+            }
+            function updateTasksLeft() {
+                const left = tasks.filter(function (task) {
+                    return task.done === false;
+                });
+                document.querySelector('#tasks-left').textContent = left.length + ' tasks left';
             }
 
             addButton.addEventListener('click', function () {
@@ -157,6 +165,7 @@
                     taskList.lastElementChild.click();
                 }
             });
+            updateTasksLeft();
             fetch('https://api.github.com/users/Baroquist')
                 .then(function (response) {
                     return response.json();
