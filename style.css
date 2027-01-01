@@ -159,3 +159,11 @@ input:focus-visible {
     outline: 3px solid orange;
     outline-offset: 2px;
 }
+
+#clear-button {
+  background-color: #eeeeee;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+}

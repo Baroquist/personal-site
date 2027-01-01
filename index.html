@@ -64,6 +64,7 @@
             <button id="add-button">Add</button>
             <ol id="task-list"></ol>
             <p id="tasks-left"></p>
+            <button id="clear-button">Clear completed</button>
          </section>
         </main>
         <footer>
@@ -118,7 +119,11 @@
                 const left = tasks.filter(function (task) {
                     return task.done === false;
                 });
-                document.querySelector('#tasks-left').textContent = left.length + ' tasks left';
+                if (left.length === 1) {
+                    document.querySelector('#tasks-left').textContent = '1 task left';
+                } else {
+                    document.querySelector('#tasks-left').textContent = left.length + ' tasks left';
+                }
             }
 
             addButton.addEventListener('click', function () {
@@ -157,6 +162,23 @@
                     addButton.click();
                 }
             });
+            const clearButton = document.querySelector('#clear-button');
+
+            clearButton.addEventListener('click', function () {
+                for (let i = tasks.length - 1; i >= 0; i--) {
+                    if (tasks[i].done) {
+                        tasks.splice(i, 1);
+                    }
+                }
+
+                Array.from(taskList.children).forEach(function (item) {
+                    if (item.classList.contains('done')) {
+                        item.remove();
+                    }
+                });
+                saveTasks();
+            });
+
             const savedTasks = JSON.parse(localStorage.getItem('tasks')) || [];
             savedTasks.forEach(function (task) {
                 taskInput.value = task.text || task;
